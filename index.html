@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Produtos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .produto {
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .produto img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .produto-info {
+            flex: 1;
+        }
+
+        .produto-info strong {
+            font-size: 18px;
+        }
+
+        .produto-info p {
+            margin: 6px 0;
+            color: #444;
+        }
+
+        .valor {
+            font-size: 18px;
+            font-weight: bold;
+            color: #28a745;
+            margin-top: 8px;
+        }
+
+        .btn-comprar {
+            padding: 10px 18px;
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-comprar:hover {
+            background-color: #218838;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 320px;
+            position: relative;
+        }
+
+        .modal-content img {
+            width: 220px;
+            margin: 15px 0;
+        }
+
+        .fechar {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .modal-valor {
+            font-size: 20px;
+            font-weight: bold;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="produto">
+        <img src="jantar_romantico.jpg">
+        <div class="produto-info">
+            <strong>Jantar Romantico</strong>
+            <p>Um jantar romantico á dois</p>
+            <div class="valor">R$ 500,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Jantar Romantico', 'R$ 25,00', 'qrcode1.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="lenco.jpeg">
+        <div class="produto-info">
+            <strong>Pack de Lenço</strong>
+            <p>Para a noiva não borrar a maquiagem</p>
+            <div class="valor">R$ 200,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 2', 'R$ 40,00', 'qrcode2.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="despedida.jpeg">
+        <div class="produto-info">
+            <strong>Despedida de Solteiro</strong>
+            <p>Patrocínio para a despedida de solteira da noiva</p>
+            <div class="valor">R$ 550,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="despedida_noivo.jpeg">
+        <div class="produto-info">
+            <strong>Despedida de Solteiro</strong>
+            <p>Patrocínio para a despedida de solteiro do noivo</p>
+            <div class="valor">R$ 500,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="rolo_macarrao.jpeg">
+        <div class="produto-info">
+            <strong>Rolo de Macarrão</strong>
+            <p>Caso o noivo não se comporte</p>
+            <div class="valor">R$ 150,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="capacete.jpeg">
+        <div class="produto-info">
+            <strong>Capacete</strong>
+            <p>Para ser utilizado contra o rolo de macarrão</p>
+            <div class="valor">R$ 230,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="bebe.jpeg">
+        <div class="produto-info">
+            <strong>Aluguel de Bebe</strong>
+            <p>Para treinamento</p>
+            <div class="valor">R$ 380,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="roupa_noiva.jpeg">
+        <div class="produto-info">
+            <strong>Roupa Sexy</strong>
+            <p>Para a noiva usar na noite de núpcias</p>
+            <div class="valor">R$ 260,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="cueca_noivo.jpeg">
+        <div class="produto-info">
+            <strong>Roupa Sexy</strong>
+            <p>Para o noivo usar na noite de núpcias</p>
+            <div class="valor">R$ 250,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="julius.jpeg">
+        <div class="produto-info">
+            <strong></strong>
+            <p>Só pra não dizer que não dei nada</p>
+            <div class="valor">R$ 100,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="corte_cabelo.jpeg">
+        <div class="produto-info">
+            <strong>Corte de cabelo</strong>
+            <p>Patrocínio de um ano de corte de cabelo para o noivo</p>
+            <div class="valor">R$ 650,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="cota_filhos.jpeg">
+        <div class="produto-info">
+            <strong>1 Cota</strong>
+            <p>Para perguntarem quando vem os filhos</p>
+            <div class="valor">R$ 800,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="ajuda_lua.jpeg">
+        <div class="produto-info">
+            <strong>Contribuição</strong>
+            <p>Ajuda para pagar a lua de mel</p>
+            <div class="valor">R$ 1000,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="lugar_fila.jpeg">
+        <div class="produto-info">
+            <strong>Vantagem</strong>
+            <p>Primeiro lugar na fila do buffet</p>
+            <div class="valor">R$ 310,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="cobertor.jpeg">
+        <div class="produto-info">
+            <strong>Cobertor</strong>
+            <p>Para o noivo estar coberto de razão</p>
+            <div class="valor">R$ 700,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="aluguel.jpeg">
+        <div class="produto-info">
+            <strong>Contribuição</strong>
+            <p>Ajuda para pagar o aluguel</p>
+            <div class="valor">R$ 400,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+    <div class="produto">
+        <img src="melhor_presente.jpeg">
+        <div class="produto-info">
+            <strong>O Milior</strong>
+            <p>Presente top 1 dos presentes</p>
+            <div class="valor">R$ 2000,00</div>
+        </div>
+        <button class="btn-comprar"
+            onclick="abrirModal('Produto 3', 'R$ 60,00', 'qrcode3.png')">
+            Comprar
+        </button>
+    </div>
+
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="fechar" onclick="fecharModal()">✖</span>
+        <h3 id="modalProduto"></h3>
+        <div class="modal-valor" id="modalValor"></div>
+        <img id="qrImagem" src="">
+        <p>Escaneie o QR Code para pagar</p>
+    </div>
+</div>
+
+<script>
+    function abrirModal(nome, valor, qrCode) {
+        document.getElementById('modalProduto').innerText = nome;
+        document.getElementById('modalValor').innerText = valor;
+        document.getElementById('qrImagem').src = qrCode;
+        document.getElementById('modal').style.display = 'flex';
+    }
+
+    function fecharModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
